@@ -12,10 +12,10 @@ def average_rides_last_4_weeks(X: pd.DataFrame) -> pd.DataFrame:
     adds one new column with average rides over 7, 14, 21, and 28 days
     """
     X["average_rides_last_4_weeks"]= 0.25 * (
-                X[f"rides_previous_{7*24}_hour"] +\
-                X[f"rides_previous_{2*7*24}_hour"] +\
-                X[f"rides_previous_{3*7*24}_hour"] +\
-                X[f"rides_previous_{4*7*24}_hour"]
+                X[f"rides_previous_{7*24}_hours"] +\
+                X[f"rides_previous_{2*7*24}_hours"] +\
+                X[f"rides_previous_{3*7*24}_hours"] +\
+                X[f"rides_previous_{4*7*24}_hours"]
     )
 
     return X

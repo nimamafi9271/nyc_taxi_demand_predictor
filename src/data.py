@@ -224,14 +224,14 @@ def transform_ts_data_into_features_and_target(
         # numpy -> pandas
         features_one_location= pd.DataFrame(
             x,
-            columns=[f'rides_previous_{i+1}_hour' for i in reversed(range(input_seq_len))]
+            columns=[f'rides_previous_{i+1}_hours' for i in reversed(range(input_seq_len))]
         )
 
         # numpy -> pandas
         targets_one_location= pd.DataFrame(y, columns=[f'target_rides_next_hour'])
 
         features_one_location['pickup_hour'] = pickup_hours
-        features_one_location['location_id'] = location_id
+        features_one_location['pickup_location_id'] = location_id
 
         # concatenate results
         features= pd.concat([features, features_one_location])

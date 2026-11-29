@@ -21,7 +21,7 @@ def plot_one_sample(
     )
 
     # line plot with past values
-    title= f"pick up hour= {features_['pickup_hour']}, location_id= {features_['location_id']}"
+    title= f"pick up hour= {features_['pickup_hour']}, pickup_location_id= {features_['pickup_location_id']}"
     fig= px.line(
         x= ts_dates, y= ts_values,
         template= 'plotly_dark',
