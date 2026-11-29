@@ -40,6 +40,7 @@ def load_shape_data_file():
     URL = "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip"   
     response= requests.get(URL)
     path= DATA_DIR/f"taxi_zones/taxi_zones.zip"
+    path.parent.mkdir(parents=True, exist_ok=True)
     if response.status_code == 200:
         open(path, "wb").write(response.content)
     else:
